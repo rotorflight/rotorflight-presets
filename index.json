@@ -989,10 +989,9 @@
     },
     {
       "fullPath": "presets/Hans/tuning/stratos-700-tune-Kenny-Ko.txt",
-      "hash": "bf737706ba7208e23538d84613218b6381305d755c0b3794a704818bbb4abefa",
+      "hash": "0c6a5d708ba27c6f3726ac0e6f78d649d71d9013a1c64c542f49946ad5bc3759",
       "title": "Stratos 700 tune",
       "firmware_version": [
-        "4.5",
         "4.6"
       ],
       "category": "SETUP",
