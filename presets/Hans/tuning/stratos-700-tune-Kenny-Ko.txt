@@ -13,9 +13,15 @@
 #$ DESCRIPTION: This is the tune from Kenny Ko for the stratos 700
 #$ DESCRIPTION: Before applying this tune make sure you have setup your heli and maidened the heli and confirmed everything works correctly especially the gyro filters on Rotorflight defaults
 
-#$ Warning: Make sure you have done the maiden and you have confirmed the gyro filters are working properly.
+#$ DESCRIPTION: OPTIONAL SETUP: Filters, Motor and Mixer are the settings of Kenny Ko's own heli. Only select what matches your heli.
+#$ DESCRIPTION: Filters: the RPM signal, motor poles and gear ratios must be correct.
+#$ DESCRIPTION: Motor: PWM throttle, 10 pole motor, main gear 13/125, tail gear 24/119. Check your ESC throttle range.
+#$ DESCRIPTION: Mixer: servo settings and swash trims are NOT included. Check all directions and recalibrate cyclic, collective and tail travel.
+
+#$ Warning: Make sure you have done the maiden and you have confirmed the gyro filters are working properly. Remove the main and tail blades before applying Motor or Mixer options. Check servo directions, pitch range, tail direction and gyro direction before flying.
 
 #$ PRIORITY: 0
+#$ FORCE_OPTIONS_REVIEW: TRUE
 
 
 
@@ -437,5 +443,91 @@
     set yaw_dynamic_deadband_gain = 10
     set yaw_dynamic_deadband_filter = 60
     set yaw_dynamic_deadband_cutoff = 50
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+
+#$ OPTION_GROUP BEGIN: Optional setup (read the warnings first)
+    #$ OPTION BEGIN (UNCHECKED): Filters (needs a working RPM signal)
+    feature -DYN_NOTCH
+    feature RPM_FILTER
+    set gyro_hardware_lpf = NORMAL
+    set gyro_decimation_hz = 250
+    set gyro_lpf1_type = FIRST_ORDER
+    set gyro_lpf1_static_hz = 100
+    set gyro_lpf1_dyn_min_hz = 0
+    set gyro_lpf1_dyn_max_hz = 0
+    set gyro_lpf2_type = NONE
+    set gyro_lpf2_static_hz = 0
+    set gyro_notch1_hz = 0
+    set gyro_notch1_cutoff = 0
+    set gyro_notch2_hz = 0
+    set gyro_notch2_cutoff = 0
+    set dyn_notch_count = 6
+    set dyn_notch_q = 40
+    set dyn_notch_min_hz = 30
+    set dyn_notch_max_hz = 210
+    set gyro_rpm_notch_preset = 2
+    set gyro_rpm_notch_min_hz = 20
+    set gyro_rpm_notch_source_pitch = 11,12,13,14,21,22,10,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_center_pitch = 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_q_pitch = 80,30,80,60,60,50,80,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_source_roll = 11,12,13,14,21,22,10,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_center_roll = 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_q_roll = 80,30,80,60,60,50,80,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_source_yaw = 11,12,13,14,21,22,10,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_center_yaw = 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    set gyro_rpm_notch_q_yaw = 80,40,80,80,60,50,80,0,0,0,0,0,0,0,0,0
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Motor and governor (same motor, ESC and gearing only)
+    feature GOVERNOR
+    feature FREQ_SENSOR
+    set min_throttle = 1100
+    set max_throttle = 1940
+    set min_command = 1000
+    set dshot_bidir = OFF
+    set use_unsynced_pwm = ON
+    set motor_pwm_protocol = PWM
+    set motor_pwm_rate = 250
+    set motor_control_mode = 0,0,0,0
+    set motor_poles = 10,8,8,8
+    set motor_rpm_lpf = 100,100,100,100
+    set motor_rpm_factor = 0,0,0,0
+    set main_rotor_gear_ratio = 13,125
+    set tail_rotor_gear_ratio = 24,119
+    set gov_mode = ELECTRIC
+    set gov_throttle_type = NORMAL
+    set gov_startup_time = 200
+    set gov_spoolup_time = 100
+    set gov_tracking_time = 60
+    set gov_recovery_time = 5
+    set gov_spooldown_time = 30
+    set gov_throttle_hold_timeout = 50
+    set gov_autorotation_timeout = 15
+    set gov_handover_throttle = 25
+    set gov_idle_throttle = 0
+    set gov_auto_throttle = 0
+    set gov_bypass_throttle = 0,0,0,0,0,0,0,0,0
+    set gov_pwr_filter = 5
+    set gov_rpm_filter = 10
+    set gov_tta_filter = 0
+    set gov_ff_filter = 5
+    set gov_d_filter = 50
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Mixer (starting point only, recalibrate everything)
+    mixer input SR -1333 1333 680
+    mixer input SP -1333 1333 -680
+    mixer input SY -1896 1542 550
+    mixer input SC -1333 1333 910
+    set main_rotor_dir = CW
+    set tail_rotor_mode = VARIABLE
+    set swash_type = CP120
+    set swash_ring = 100
+    set swash_phase = 0
+    set swash_pitch_limit = 2000
+    set swash_tta_precomp = 0
+    set swash_geo_correction = 0
+    set collective_tilt_correction_pos = 0
+    set collective_tilt_correction_neg = 10
     #$ OPTION END
 #$ OPTION_GROUP END
