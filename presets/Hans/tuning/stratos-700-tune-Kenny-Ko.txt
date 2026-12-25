@@ -15,7 +15,8 @@
 
 #$ DESCRIPTION: OPTIONAL SETUP: Filters, Motor and Mixer are the settings of Kenny Ko's own heli. Only select what matches your heli.
 #$ DESCRIPTION: Filters: the RPM signal, motor poles and gear ratios must be correct.
-#$ DESCRIPTION: Motor: PWM throttle, 10 pole motor, main gear 13/125, tail gear 24/119. Check your ESC throttle range.
+#$ DESCRIPTION: Motor: PWM throttle, 10 pole motor. Check your ESC throttle range.
+#$ DESCRIPTION: Gears: select the pinion and tail pulley installed on your heli. Wrong gears give a wrong headspeed and wrong RPM filters. The tune was made with 13T and 24T.
 #$ DESCRIPTION: Mixer: servo settings and swash trims are NOT included. Check all directions and recalibrate cyclic, collective and tail travel.
 
 #$ Warning: Make sure you have done the maiden and you have confirmed the gyro filters are working properly. Remove the main and tail blades before applying Motor or Mixer options. Check servo directions, pitch range, tail direction and gyro direction before flying.
@@ -479,7 +480,7 @@
     set gyro_rpm_notch_center_yaw = 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
     set gyro_rpm_notch_q_yaw = 80,40,80,80,60,50,80,0,0,0,0,0,0,0,0,0
     #$ OPTION END
-    #$ OPTION BEGIN (UNCHECKED): Motor and governor (same motor, ESC and gearing only)
+    #$ OPTION BEGIN (UNCHECKED): Motor and governor (same motor and ESC only, also select your gears below)
     feature GOVERNOR
     feature FREQ_SENSOR
     set min_throttle = 1100
@@ -493,8 +494,6 @@
     set motor_poles = 10,8,8,8
     set motor_rpm_lpf = 100,100,100,100
     set motor_rpm_factor = 0,0,0,0
-    set main_rotor_gear_ratio = 13,125
-    set tail_rotor_gear_ratio = 24,119
     set gov_mode = ELECTRIC
     set gov_throttle_type = NORMAL
     set gov_startup_time = 200
@@ -529,5 +528,26 @@
     set swash_geo_correction = 0
     set collective_tilt_correction_pos = 0
     set collective_tilt_correction_neg = 10
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Main gear: motor pinion
+    #$ OPTION BEGIN (UNCHECKED): 12T pinion (12/125)
+    set main_rotor_gear_ratio = 12,125
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): 13T pinion (13/125) - used by Kenny Ko
+    set main_rotor_gear_ratio = 13,125
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): 14T pinion (14/125)
+    set main_rotor_gear_ratio = 14,125
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Tail gear: tail pulley
+    #$ OPTION BEGIN (UNCHECKED): 24T tail pulley (24/119) - used by Kenny Ko
+    set tail_rotor_gear_ratio = 24,119
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): 25T tail pulley (25/119)
+    set tail_rotor_gear_ratio = 25,119
     #$ OPTION END
 #$ OPTION_GROUP END
